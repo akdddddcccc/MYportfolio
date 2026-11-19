@@ -22,6 +22,37 @@ http://127.0.0.1:4174
 
 ## Demo API Configuration
 
+### Contact page · local AI double
+
+Run `npm run dev:avatar` (Node 22.13+). Contact is a chat-first local
+preview. The default port is 5194; to use the review port, run
+`npm run dev:avatar -- --port 5197` and open `http://127.0.0.1:5197/#/zh/contact`.
+
+With no chat credentials it answers from portfolio notes, with no external
+requests. Only a small, visitor-safe selection from the career material library
+is included; the private repository is not required by the server or browser.
+
+Set `AVATAR_DEEPSEEK_API_KEY` for chat and image intent recognition.
+The existing `AVATAR_OPENAI_CHAT_API_KEY` now serves official OpenAI images only.
+Keep keys in ignored `.env.development.local`, never in the browser.
+Image requests reserve a separate allowance and return JPEGs. The frontend
+shows an image placeholder and sends the image request in the background, so
+new chat turns may finish before the image. Failed image requests are not replayed.
+
+Live chat is limited to 12 requests per local visitor and 100 globally per
+Shanghai day, reserved before dispatch. Limits count requests, not money.
+The local API accepts loopback requests only. Run
+`node --test scripts/avatar/*.test.mjs` for offline verification.
+
+Production: EdgeOne serves `/api/avatar/{status,chat,image}`. Set
+`AVATAR_DEEPSEEK_API_KEY`, `AVATAR_OPENAI_CHAT_API_KEY` (official image key),
+`AVATAR_REDIS_REST_URL` and `AVATAR_REDIS_REST_TOKEN` in the production
+environment. The last two are for an HTTPS Redis REST endpoint supporting EVAL
+(Upstash-compatible). Only enable paid calls when shared quota reservations can
+be made; otherwise show the public portfolio guide. No local .env is deployed.
+
+### Existing demo adapters
+
 The livestream sticker demo has two separate server-side image adapters. Set
 `STICKER_IMAGE_PROVIDER=ofox` or `STICKER_IMAGE_PROVIDER=openai`, then configure
 the matching variables from `.env.example` in the local shell or EdgeOne
@@ -56,7 +87,7 @@ Edit `src/data/content.js`:
 contact: {
   image: "/images/概念画像 1.webp",
   items: [
-    { label: "WeChat", value: "wxsbsdwlsjxy" },
+    { label: "WeChat", value: "keyNG_0ne" },
     { label: "ins", value: "justinyang265" },
     { label: "Email", value: "278513492@qq.com" }
   ]

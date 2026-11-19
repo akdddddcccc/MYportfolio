@@ -53,7 +53,7 @@ export const content = {
       sections: [
         {
           title: "experience",
-          body: "Graduated from Tianjin Nankai High School and studied at Jiangnan University."
+          body: "I studied industrial design at Jiangnan University and am now a graduate student in design at Beijing Normal University’s School of Future Design."
         },
         {
           title: "skill tools",
@@ -68,7 +68,7 @@ export const content = {
       sections: [
         {
           title: "经历",
-          body: "毕业于天津南开中学，于江南大学学习工业设计，现在去往北京师范大学深造。"
+          body: "毕业于天津南开中学，本科在江南大学学习工业设计，现就读于北京师范大学未来设计学院设计专业，攻读硕士学位。"
         },
         {
           title: "技能工具",
@@ -80,7 +80,7 @@ export const content = {
   contact: {
     image: "/images/concept-portrait-hd.png",
     items: [
-      { label: "WeChat", value: "wxsbsdwlsjxy" },
+      { label: "WeChat", value: "keyNG_0ne" },
       { label: "ins", value: "justinyang265" },
       { label: "Email", value: "278513492@qq.com" }
     ]
