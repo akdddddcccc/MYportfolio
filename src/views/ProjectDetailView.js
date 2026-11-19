@@ -24,6 +24,7 @@ import FlowerStandStory from "../components/FlowerStandStory.js";
 import RoadMachineStory from "../components/RoadMachineStory.js";
 import WebUpgradeStory from "../components/WebUpgradeStory.js";
 import WaterCourtStory from "../components/WaterCourtStory.js";
+import PosterCollection from "../components/PosterCollection.js";
 import FocusFilterWorkbench from "../components/FocusFilterWorkbench.js";
 import "../styles/guandan-responsive.css";
 import "../styles/focus-filter-demo.css";
@@ -48,10 +49,12 @@ export default {
     CloudFormDemo,
     YuanbaiExperience,
     WaterCourtStory,
+    PosterCollection,
     FocusFilterWorkbench,
     GuandanStory, ShakerStory, DriversStory, MusicTableStory, FlowStory, MusicaLeisureStory, FlowerStandStory, RoadMachineStory, WebUpgradeStory
   },
   props: {
+    posterId: String,
     lang: {
       type: String,
       required: true
@@ -406,6 +409,7 @@ export default {
     <section v-if="project" class="project-detail" :class="'project-detail--' + project.slug">
       <CloudFormDemo v-if="isCloudForm" :lang="lang" :return-kind="returnKind" />
       <WaterCourtStory v-else-if="project.slug === 'water-court'" :lang="lang" />
+      <PosterCollection v-else-if="project.slug === 'poster-collection'" :lang="lang" :poster-id="posterId" :return-kind="returnKind" />
       <template v-else-if="demoType === 'focus-filter'">
         <header class="focus-filter-intro">
           <div>
@@ -420,7 +424,8 @@ export default {
       <div v-if="!isSenseOfTime" class="project-hero">
         <img :src="hero" :alt="title" />
         <div class="project-copy">
-          <div v-if="project.tags?.length" class="project-tags" aria-label="项目标签">
+          <p v-if="project.slug === 'yuanbai' && project.tags?.length" class="project-kicker">{{ project.tags.map(tag => tag[lang]).join(' / ') }}</p>
+          <div v-else-if="project.tags?.length" class="project-tags" aria-label="项目标签">
             <span v-for="tag in project.tags" :key="tag.key" class="project-tag">{{ tag[lang] }}</span>
           </div>
           <p v-else class="project-kicker">{{ disciplineLabel(project.discipline) }}</p>

@@ -3,6 +3,7 @@ import { content } from "../data/content.js";
 export default {
   name: "SiteHeader",
   props: {
+    parentHref: String,
     lang: {
       type: String,
       required: true
@@ -54,7 +55,7 @@ export default {
         >{{ labels.contact }}</a>
       </nav>
 
-      <a v-else class="return-button" :href="'#/' + lang + '/projects/' + returnKind">
+      <a v-else class="return-button" :href="parentHref || '#/' + lang + '/projects/' + returnKind">
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="m12 19-7-7 7-7" />
           <path d="M19 12H5" />

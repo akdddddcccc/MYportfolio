@@ -56,6 +56,7 @@ export default {
       project,
       activeSection,
       returnKind,
+      posterId: computed(() => slug.value === 'poster-collection' ? parts.value[3] || '' : ''),
       viewKey,
       scrollPageTop
     };
@@ -67,6 +68,7 @@ export default {
         <SiteHeader
           :lang="lang"
           :active-section="activeSection"
+          :parent-href="posterId ? '#/' + lang + '/project/poster-collection?from=' + returnKind : ''"
           :return-kind="returnKind"
           :compact="page === 'project'"
         />
@@ -85,6 +87,7 @@ export default {
               :key="viewKey"
               :lang="lang"
               :project="project"
+              :poster-id="posterId"
               :return-kind="returnKind"
             />
             <ProjectsView

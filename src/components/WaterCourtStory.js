@@ -3,7 +3,7 @@ import "../styles/water-court.css";
 const path = file => "/images/study/water-court/" + file;
 const copy = {
   zh: {
-    name: "水院球场", subtitle: "Water Court Basketball", kind: "工业产品 / 空间概念",
+    name: "水院球场", subtitle: "Water Court Basketball", kind: "空间概念 / 进行中",
     intro: "一场不计比分的篮球，从几块踏出水面的石头开始。",
     day: "日间", night: "入夜", scene: "水院光景", enlarge: "放大查看", close: "关闭大图",
     dayAlt: "日间水庭半场概念图：步石连接岸与球场，侧墙环抱场内的雕塑篮架。",
@@ -21,7 +21,7 @@ const copy = {
     status: "设计说明", credits: "原案：氛围艺术舞台篮球场（2022.09–11）。水院版延续原作与 Water Court Basketball 的构想；立面、球纹取自设计原稿，空间与细节为 GPT 辅助的概念可视化。苏州博物馆的水庭是空间灵感，并非馆方委托、建成实景或施工方案。"
   },
   en: {
-    name: "Water Court", subtitle: "Basketball in a water garden", kind: "PRODUCT / SPATIAL CONCEPT",
+    name: "Water Court", subtitle: "Basketball in a water garden", kind: "SPATIAL CONCEPT / WORK IN PROGRESS",
     intro: "A game without a scoreboard begins on stepping stones just above the water.",
     day: "Daylight", night: "After dark", scene: "Court lighting", enlarge: "Enlarge image", close: "Close image",
     dayAlt: "Daytime concept of a half court surrounded by water, reached by stepping stones and framed by curved side walls.",

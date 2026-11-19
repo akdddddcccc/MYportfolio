@@ -104,7 +104,10 @@ export default {
           :class="{ 'project-card--closed': project.closed, 'project-card--original-color': project.preserveCoverColor }"
         >
           <a v-if="projectHref(project)" :href="projectHref(project)" class="project-card__link">
-            <img class="project-card__image" :loading="index === 0 ? 'eager' : 'lazy'"
+            <span v-if="project.coverTiles" class="project-card__mosaic" aria-hidden="true">
+              <img v-for="src in project.coverTiles" :key="src" :src="src" alt="" decoding="async" />
+            </span>
+            <img v-else class="project-card__image" :loading="index === 0 ? 'eager' : 'lazy'"
               :fetchpriority="index === 0 ? 'high' : 'auto'" decoding="async"
               :src="project.image" :alt="project.title[lang]" />
             <span class="project-card__title">{{ project.title[lang] }}</span>

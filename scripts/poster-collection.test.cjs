@@ -1,0 +1,62 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const out = process.env.POSTER_QA_DIR || 'tmp/poster-collection-qa';
+fs.mkdirSync(out, { recursive: true });
+(async () => {
+  const browser = await chromium.launch({ channel: 'msedge' });
+  try {
+    for (const width of [1440, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 1100 } });
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.goto('http://127.0.0.1:5194/#/zh/projects/visual');
+      const cover = page.locator('.project-card__mosaic');
+      await cover.waitFor();
+      assert.equal(await cover.locator('img').count(), 2);
+      await cover.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
+      await cover.screenshot({ path: `${out}/cover-${width}.png` });
+      await page.locator('a[href*="project/poster-collection"]').click();
+      await page.locator('.poster-collection__work').first().waitFor();
+      assert.match(page.url(), /from=visual/);
+      await page.locator('.poster-collection__art img').evaluateAll(async imgs => { await Promise.all(imgs.map(img => img.decode())); });
+      assert.equal(await page.locator('.poster-collection__work').count(), 2);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.ok(await page.locator('.poster-collection__art img').evaluateAll(imgs => imgs.every(i => Math.abs(i.width / i.height - i.naturalWidth / i.naturalHeight) < .01)));
+      await page.mouse.move(0, 0);
+      const caption = page.locator('.poster-collection__caption').first();
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('.poster-collection__caption')).opacity === '0');
+      await page.screenshot({ path: `${out}/posters-${width}.png`, fullPage: true });
+      await caption.locator('..').hover();
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('.poster-collection__caption')).opacity === '1');
+      await page.locator('.poster-collection__art').first().click();
+      await page.waitForURL('**/where-we-meet?from=visual');
+      await page.reload();
+      await page.locator('.poster-viewer img').evaluate(img => img.decode());
+      const note = page.locator('.poster-viewer aside');
+      const desc = await note.locator('p').last().innerText();
+      assert.ok(desc && await page.locator('.poster-collection__grid').count() === 0);
+      const infoBounds = await note.boundingBox();
+      const artBounds = await page.locator('.poster-viewer__canvas').boundingBox();
+      assert.ok(width > 700 ? infoBounds.x >= artBounds.x + artBounds.width - 1 : infoBounds.y >= artBounds.y + artBounds.height - 1);
+      await page.screenshot({ path: `${out}/detail-${width}.png` });
+      await page.getByRole('button', { name: '放大细节', exact: true }).click();
+      assert.equal(await page.locator('.is-zoomed').count(), 1);
+      await page.getByRole('button', { name: '适应窗口', exact: true }).click();
+      await page.goBack();
+      await page.locator('.poster-collection__art').first().waitFor();
+      assert.equal(await page.locator('.poster-viewer').count(), 0);
+      await page.locator('.poster-collection__art').nth(1).click();
+      await page.locator('.poster-viewer img').evaluate(img => img.decode());
+      await page.getByRole('link', { name: /返回/ }).click();
+      await page.locator('.poster-collection__art').first().waitFor();
+      await page.getByRole('link', { name: /返回/ }).click();
+      assert.match(page.url(), /projects\/visual/);
+      await page.goto('http://127.0.0.1:5194/#/en/project/poster-collection');
+      await page.getByRole('region', { name: 'Poster Collection', exact: true }).waitFor();
+      assert.deepEqual(errors, []);
+      console.log(`PASS ${width}px: visual entry, original aspect ratio, no horizontal overflow, both full images, zoom, hover, deep link, reload/back, English, no runtime errors`);
+      await page.close();
+    }
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

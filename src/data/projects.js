@@ -1,14 +1,31 @@
+import { posters } from './posters.js';
+
 export const projects = [
+  {
+    slug: "poster-collection",
+    coverTiles: posters.slice(0, 4).map(poster => poster.preview),
+    sourceFile: "",
+    category: "school",
+    discipline: "visual",
+    preserveCoverColor: true,
+    image: "/images/visual/posters/where-we-meet.webp",
+    title: { zh: "海报设计合集", en: "Poster Collection" },
+    details: {
+      zh: { title: "海报设计合集", description: "文字、色彩与图像，在一张纸上相遇。" },
+      en: { title: "Poster Collection", description: "Type, colour and images meet on a single sheet." }
+    },
+    legacy: {}
+  },
   {
     slug: "water-court",
     sourceFile: "",
     category: "school",
-    discipline: "product",
+    discipline: "others",
     image: "/images/study/water-court/day-cover.webp",
     title: { zh: "水院球场 · 氛围艺术舞台篮球场", en: "Water Court Basketball" },
     tags: [
       { key: "spatial", zh: "空间设计", en: "Spatial design" },
-      { key: "product", zh: "产品设计", en: "Product design" }
+      { key: "in-progress", zh: "进行中", en: "Work in progress" }
     ],
     details: {
       zh: { description: "从氛围艺术舞台篮球场到水院：一个轻对抗、重娱乐的半场设计。" },

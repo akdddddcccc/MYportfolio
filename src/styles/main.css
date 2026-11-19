@@ -464,6 +464,12 @@ a {
   height: 100%;
 }
 
+.project-card__mosaic {
+  height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr); gap: 4px; padding: 4px; box-sizing: border-box; background: #e9e8e5;
+}
+.project-card__mosaic img { width: 100%; height: 100%; object-fit: cover; }
+
 .project-card__image {
   width: 100%;
   height: 100%;
