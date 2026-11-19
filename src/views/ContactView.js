@@ -1,4 +1,5 @@
 import { content } from "../data/content.js";
+import { chatWorkTarget } from "../utils/chatWorkTarget.js";
 import "../styles/contact-chat.css";
 
 export default {
@@ -11,6 +12,7 @@ export default {
   },
   mounted(){this.status();}, beforeUnmount(){this.controller.abort();},
   methods:{
+    canSend(text){return !this.busy && !!text.trim() && (this.ready || !!chatWorkTarget(text,this.lang));},
     async status(){try{const r=await fetch("/api/avatar/status",{cache:"no-store",signal:this.controller.signal});const v=await r.json();if(!r.ok||typeof v.live?.chat!=="boolean")throw Error(); this.mode=v.live.chat?"live":"demo";this.remaining=v.quota.chat.remaining;this.imageLive=v.live.image;this.imageRemaining=Math.min(v.quota.image.remaining,v.quota.image.globalRemaining);}catch{this.mode="offline";}},
     scroll(){this.$nextTick(()=>{const n=this.$refs.log;if(n)n.scrollTop=n.scrollHeight;});},
     async draw(id,prompt){
@@ -22,7 +24,14 @@ export default {
       // Refresh only the image counter. A late image must not change a newer chat turn.
       if(!this.controller.signal.aborted)try{const r=await fetch("/api/avatar/status",{cache:"no-store",signal:this.controller.signal});const v=await r.json();this.imageRemaining=Math.min(v.quota.image.remaining,v.quota.image.globalRemaining);}catch{}
     },
-    async send(seed){const text=(seed??this.draft).trim();if(!text||text.length>1000||this.busy||!this.ready)return;
+    async send(seed){const text=(seed??this.draft).trim();if(!text||text.length>1000||this.busy)return;
+      const target=chatWorkTarget(text,this.lang);
+      if(target){
+        const tab=window.open('about:blank','_blank');
+        if(tab){tab.opener=null;tab.location.replace(new URL(target.href,location.href).href);}
+        this.error="";this.draft="";this.messages.push({role:"user",content:text},{role:"assistant",content:tab?(this.zh?'已在新标签页打开：':'Opened in a new tab:'):(this.zh?'浏览器未能打开新标签页，请点这里：':'Open this link in a new tab:'),target});this.scroll();return;
+      }
+      if(!this.ready)return;
       const history=this.messages.slice(-6).map(({role,content})=>({role,content:content.slice(0,1500)}));
       if(this.imageId?.prompt!==text)this.imageId={prompt:text,id:crypto.randomUUID()};
       this.error="";this.draft="";this.busy=true;this.messages.push({role:"user",content:text});this.scroll();
@@ -43,17 +52,17 @@ export default {
         <header><strong>{{zh?'沐阳的 AI 分身':'Muyang’s AI guide'}}</strong><small role="status">{{mode==='demo'?(zh?'作品资料导览':'Portfolio notes'):mode==='live'?(zh?'模型对话 · 今日剩余 '+remaining+' 次':'Live · '+remaining+' left today'):mode==='loading'?'…':(zh?'服务未连接':'Disconnected')}}</small><button v-if="mode==='offline'" @click="status">{{zh?'重连':'Reconnect'}}</button></header>
         <div ref="log" class="cc-log" role="log" aria-live="polite">
           <div v-if="!messages.length" class="cc-start"><h2>{{zh?'想了解陈沐阳的哪一面？':'What would you like to know about Chen Muyang?'}}</h2><p>{{zh?'我是陈沐阳的 AI 分身，可以带你看他的作品，也可以聊聊他的设计经历和日常兴趣。':'I’m Chen Muyang’s AI guide. I can show you his work or tell you about his design background and interests.'}}</p>
-            <div><button v-for="s in seeds" :key="s" :disabled="!ready" @click="send(s)">{{s}}</button></div></div>
+            <div><button v-for="s in seeds" :key="s" :disabled="!canSend(s)" @click="send(s)">{{s}}</button></div></div>
           <article v-for="(m,i) in messages" :key="m.id||i" :class="'cc-'+m.role"><small>{{m.role==='user'?(zh?'你':'You'):(zh?'沐阳的 AI 分身':'AI guide')}} {{m.provider}}</small>
             <figure v-if="m.state" class="cc-image-slot" :class="'cc-slot-'+m.state">
               <img v-if="m.image" :src="m.image" :alt="m.content">
               <figcaption v-else role="status"><span v-if="m.state==='drawing'" class="cc-aster" aria-hidden="true">✳</span><strong>{{m.state==='drawing'?(zh?'正在画…':'Drawing…'):(zh?'图片未生成':'Image unavailable')}}</strong><small>{{m.state==='drawing'?(zh?'可以继续聊，画好会出现在这里。':'Keep chatting. Your image will appear here.') : m.problem}}</small></figcaption>
-            </figure><p v-else>{{m.content}}</p><a v-if="m.image" :href="m.image" download="muyang-image.jpg">{{zh?'保存 JPG':'Save JPG'}}</a><a v-for="l in m.links" :key="l.slug" :href="'#/'+lang+'/project/'+l.slug">{{l.title}}</a></article>
+            </figure><p v-else>{{m.content}}</p><a v-if="m.target" :href="m.target.href" target="_blank" rel="noopener">{{m.target.title}}</a><a v-if="m.image" :href="m.image" download="muyang-image.jpg">{{zh?'保存 JPG':'Save JPG'}}</a><a v-for="l in m.links" :key="l.slug" :href="'#/'+lang+'/project/'+l.slug" target="_blank" rel="noopener">{{l.title}}</a></article>
           <p v-if="busy" role="status">{{zh?'正在整理回答…':'Preparing a reply…'}}</p>
         </div>
         <p v-if="error" role="alert">{{error}}</p>
         <small>{{imageLive?(zh?'找作品直接问；想画什么也可以直接说。':'Ask for existing work, or describe a new image.'):(zh?'可以问公开的设计经历和作品。':'Ask about published projects and design experience.')}} <span v-if="imageLive">{{zh?'今日生图剩余 '+imageRemaining+' 次':'Images left today: '+imageRemaining}}</span></small>
-        <form @submit.prevent="send()"><textarea v-model="draft" rows="2" maxlength="1000" :placeholder="zh?'聊聊作品，或描述想画的东西…':'Ask a question or describe an image…'" :aria-label="zh?'输入消息':'Message'" @keydown.enter="e=>{if(!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send();}}"></textarea><button :disabled="busy||!draft.trim()||!ready">{{zh?'发送':'Send'}}</button></form>
+        <form @submit.prevent="send()"><textarea v-model="draft" rows="2" maxlength="1000" :placeholder="zh?'聊聊作品，或描述想画的东西…':'Ask a question or describe an image…'" :aria-label="zh?'输入消息':'Message'" @keydown.enter="e=>{if(!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send();}}"></textarea><button :disabled="!canSend(draft)">{{zh?'发送':'Send'}}</button></form>
       </section>
     </section>`
 };
