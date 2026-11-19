@@ -3,7 +3,7 @@ import { content, findProject } from "./data/content.js";
 import SiteHeader from "./components/SiteHeader.js";
 import HomeView from "./views/HomeView.js";
 import AboutView from "./views/AboutView.js";
-import ContactView from "./views/ContactView.js";
+import ContactView from "./views/ContactEmbed.js";
 import ProjectsView from "./views/ProjectsView.js";
 import ProjectDetailView from "./views/ProjectDetailView.js";
 import { normalizeProjectKind, parsePortfolioRoute } from "./utils/projectNavigation.js";
