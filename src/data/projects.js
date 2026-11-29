@@ -1,6 +1,6 @@
 import { posters } from './posters.js';
 
-export const projects = [
+const projectArchive = [
   {
     slug: "poster-collection",
     coverTiles: posters.slice(0, 4).map(poster => poster.preview),
@@ -18,6 +18,7 @@ export const projects = [
   },
   {
     slug: "water-court",
+    hidden: true,
     sourceFile: "",
     category: "school",
     discipline: "others",
@@ -1180,6 +1181,8 @@ export const projects = [
     "legacy": {}
   }
 ];
+
+export const projects = projectArchive.filter(project => !project.hidden);
 
 export function projectsByCategory(category) {
   return projects.filter((project) => project.category === category);
