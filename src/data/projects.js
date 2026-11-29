@@ -2,6 +2,20 @@ import { posters } from './posters.js';
 
 const projectArchive = [
   {
+    slug: "livestream-visual",
+    sourceFile: "",
+    category: "work",
+    discipline: "visual",
+    preserveCoverColor: true,
+    image: "/images/work/livestream-visual/cover.webp",
+    title: { zh: "直播间视觉设计", en: "Livestream Visual Design" },
+    details: {
+      zh: { title: "直播间视觉设计", description: "以色调、字体和图形语言区分教育直播贴片的多个视觉方案。" },
+      en: { title: "Livestream Visual Design", description: "Educational livestream graphics explored through distinct palettes, lettering and graphic styles." }
+    },
+    legacy: {}
+  },
+  {
     slug: "poster-collection",
     coverTiles: posters.slice(0, 4).map(poster => poster.preview),
     sourceFile: "",

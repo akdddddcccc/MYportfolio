@@ -25,6 +25,7 @@ import RoadMachineStory from "../components/RoadMachineStory.js";
 import WebUpgradeStory from "../components/WebUpgradeStory.js";
 import WaterCourtStory from "../components/WaterCourtStory.js";
 import PosterCollection from "../components/PosterCollection.js";
+import LivestreamVisualStory from "../components/LivestreamVisualStory.js";
 import FocusFilterWorkbench from "../components/FocusFilterWorkbench.js";
 import "../styles/guandan-responsive.css";
 import "../styles/focus-filter-demo.css";
@@ -50,6 +51,7 @@ export default {
     YuanbaiExperience,
     WaterCourtStory,
     PosterCollection,
+    LivestreamVisualStory,
     FocusFilterWorkbench,
     GuandanStory, ShakerStory, DriversStory, MusicTableStory, FlowStory, MusicaLeisureStory, FlowerStandStory, RoadMachineStory, WebUpgradeStory
   },
@@ -410,6 +412,7 @@ export default {
       <CloudFormDemo v-if="isCloudForm" :lang="lang" :return-kind="returnKind" />
       <WaterCourtStory v-else-if="project.slug === 'water-court'" :lang="lang" />
       <PosterCollection v-else-if="project.slug === 'poster-collection'" :lang="lang" :poster-id="posterId" :return-kind="returnKind" />
+      <LivestreamVisualStory v-else-if="project.slug === 'livestream-visual'" :lang="lang" :return-kind="returnKind" />
       <template v-else-if="demoType === 'focus-filter'">
         <header class="focus-filter-intro">
           <div>
