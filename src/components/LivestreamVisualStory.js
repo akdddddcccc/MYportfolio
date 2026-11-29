@@ -1,4 +1,3 @@
-import { livestreamVisual } from "../data/livestreamVisual.js";
 import { livestreamEditions } from "../data/livestreamEditions.js";
 import { findProject } from "../data/projects.js";
 import "../styles/livestream-visual.css";
@@ -14,7 +13,7 @@ export default {
   name: "LivestreamVisualStory",
   props: ["lang", "returnKind"],
   data: () => ({
-    designs: livestreamVisual, editions: livestreamEditions, selectedId: "color-motion",
+    editions: livestreamEditions,
     editionFilters, activeFamily: "all"
   }),
   computed: {
@@ -30,8 +29,7 @@ export default {
       ].map(group => ({
         ...group, items: this.filteredEditions.filter(work => work.kind === group.kind)
       })).filter(group => group.items.length);
-    },
-    selected() { return this.designs.find(({id}) => id === this.selectedId); }
+    }
   },
   methods: {
     full(label) { return (this.zh ? "查看大图：" : "View full-size: ") + label; }
@@ -72,33 +70,6 @@ export default {
               </figcaption>
             </figure>
           </div>
-        </div>
-      </section>
-
-      <header class="lv-section-heading lv-type-heading">
-        <p class="lv-overline">TYPE IN CONTEXT</p>
-        <h2 id="lv-type-title">{{ zh ? '同一个标题，四种写法' : 'One headline, four voices' }}</h2>
-        <p>{{ zh ? '切换「重走真理诞生路」的标题贴，对比笔画、用色和背景。' : 'Switch between versions of the same headline to compare lettering, palette and backdrop.' }}</p>
-      </header>
-      <section class="lv-headlines" aria-labelledby="lv-type-title">
-        <div class="lv-stage">
-          <figure class="lv-main-print" id="lv-feature">
-            <a class="lv-art-link" :href="selected.titleImage" target="_blank" rel="noopener"
-               :aria-label="full(selected.title[lang])">
-              <img :src="selected.titleImage" :width="selected.titleWidth" :height="selected.titleHeight"
-                   :alt="(zh ? '重走真理诞生路，' : 'Retracing the path of discovery, ') + selected.title[lang]" :loading="editions.length ? 'lazy' : 'eager'" />
-            </a>
-            <figcaption aria-live="polite">
-              <span>{{ zh ? '主标题贴 / HEADLINE' : 'HEADLINE OVERLAY' }}</span><h2>{{ selected.title[lang] }}</h2>
-            </figcaption>
-          </figure>
-          <nav class="lv-choices" :aria-label="zh ? '切换主标题贴' : 'Choose a headline'">
-            <button v-for="work in designs" :key="work.id" type="button"
-                    :aria-pressed="work.id === selectedId" aria-controls="lv-feature" @click="selectedId = work.id">
-              <img :src="work.titleImage" :width="work.titleWidth" :height="work.titleHeight" alt="" />
-              <span>{{ work.title[lang] }}</span>
-            </button>
-          </nav>
         </div>
       </section>
 
