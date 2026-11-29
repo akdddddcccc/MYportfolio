@@ -8,6 +8,7 @@ const projectArchive = [
     discipline: "visual",
     preserveCoverColor: true,
     image: "/images/work/livestream-visual/cover.webp",
+    gridCover: "/images/work/livestream-visual/cover-keyvisual.webp",
     title: { zh: "直播间视觉设计", en: "Livestream Visual Design" },
     details: {
       zh: { title: "直播间视觉设计", description: "以色调、字体和图形语言区分教育直播贴片的多个视觉方案。" },
@@ -979,6 +980,7 @@ const projectArchive = [
     "category": "vibe-coding",
     "discipline": "vibe-coding",
     "image": "/apps/focus-filter/cover-photo.webp",
+    gridCover: "/images/work/grid-icons/focus.svg",
     "preserveCoverColor": true,
     "title": {
       "zh": "聚焦效果 · 离线照片滤镜",
@@ -1002,6 +1004,7 @@ const projectArchive = [
     "category": "vibe-coding",
     "discipline": "vibe-coding",
     "image": "/images/work/task-map-prototype-cover.png",
+    gridCover: "/images/work/grid-icons/gantt.svg",
     "title": {
       "en": "AI Task Gantt Studio",
       "zh": "AI 任务甘特图工作台"

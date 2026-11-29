@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600" role="img" aria-labelledby="title">
+  <title id="title">聚焦 · Focus</title>
+  <defs>
+    <!-- Both impressions use the same shapes, in exact register. -->
+    <g id="signal" transform="rotate(-36 800 800)">
+      <path fill="#fff" d="M263 654h1036v138H263z"/>
+      <path fill="#b9bbb9" d="M355 845h982v77H355z"/>
+    </g>
+    <filter id="defocus" filterUnits="userSpaceOnUse" x="125" y="125" width="1350" height="1350" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <clipPath id="lens">
+      <circle cx="800" cy="800" r="337"/>
+    </clipPath>
+  </defs>
+  <path fill="#c8c9c7" d="M0 0h1600v1600H0z"/>
+  <path fill="#060706" d="M125 125h1350v1350H125z"/>
+  <use href="#signal" filter="url(#defocus)" opacity=".8"/>
+  <circle cx="800" cy="800" r="337" fill="#060706"/>
+  <use href="#signal" clip-path="url(#lens)"/>
+  <circle cx="800" cy="800" r="337" fill="none" stroke="#f0f1ed" stroke-width="22"/>
+</svg>

@@ -109,7 +109,7 @@ export default {
             </span>
             <img v-else class="project-card__image" :loading="index === 0 ? 'eager' : 'lazy'"
               :fetchpriority="index === 0 ? 'high' : 'auto'" decoding="async"
-              :src="project.image" :alt="project.title[lang]" />
+              :src="project.gridCover || project.image" :alt="project.title[lang]" />
             <span class="project-card__title">{{ project.title[lang] }}</span>
             <span v-if="project.tags?.length" class="project-tags" aria-label="项目标签">
               <span v-for="tag in project.tags" :key="tag.key" class="project-tag">{{ tag[lang] }}</span>
@@ -118,7 +118,7 @@ export default {
           <div v-else class="project-card__link">
             <img class="project-card__image" :loading="index === 0 ? 'eager' : 'lazy'"
               :fetchpriority="index === 0 ? 'high' : 'auto'" decoding="async"
-              :src="project.image" :alt="project.title[lang]" />
+              :src="project.gridCover || project.image" :alt="project.title[lang]" />
             <span class="project-card__title">{{ project.title[lang] }}</span>
           </div>
         </article>

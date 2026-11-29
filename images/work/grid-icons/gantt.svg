@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600" role="img" aria-labelledby="title">
+  <title id="title">甘特图 · Gantt</title>
+  <rect width="1600" height="1600" fill="#c8c9c7"/>
+  <!-- Shapes and spacing match the original 1600 px project mark. -->
+  <rect x="124" y="124" width="1352" height="1352" fill="#000"/>
+  <rect x="229" y="403" width="1141" height="134" fill="#fff"/>
+  <g fill="#e6e6e6">
+    <rect x="229" y="604" width="672" height="267"/>
+    <rect x="479" y="920" width="670" height="278"/>
+    <rect x="1149" y="1025" width="49" height="59"/>
+    <rect x="1198" y="920" width="172" height="278"/>
+  </g>
+</svg>
