@@ -6,7 +6,6 @@ const projectArchive = [
     sourceFile: "",
     category: "work",
     discipline: "visual",
-    preserveCoverColor: true,
     image: "/images/work/livestream-visual/cover.webp",
     gridCover: "/images/work/livestream-visual/cover-keyvisual.webp",
     title: { zh: "直播间视觉设计", en: "Livestream Visual Design" },
@@ -22,7 +21,6 @@ const projectArchive = [
     sourceFile: "",
     category: "school",
     discipline: "visual",
-    preserveCoverColor: true,
     image: "/images/visual/posters/where-we-meet.webp",
     title: { zh: "海报设计合集", en: "Poster Collection" },
     details: {
@@ -981,7 +979,6 @@ const projectArchive = [
     "discipline": "vibe-coding",
     "image": "/apps/focus-filter/cover-photo.webp",
     gridCover: "/images/work/grid-icons/focus.svg",
-    "preserveCoverColor": true,
     "title": {
       "zh": "聚焦效果 · 离线照片滤镜",
       "en": "Focus · Offline Photo Filter"

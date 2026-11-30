@@ -101,13 +101,13 @@ export default {
           v-for="(project, index) in projects"
           :key="project.slug"
           class="project-card"
-          :class="{ 'project-card--closed': project.closed, 'project-card--original-color': project.preserveCoverColor }"
+          :class="{ 'project-card--closed': project.closed }"
         >
           <a v-if="projectHref(project)" :href="projectHref(project)" class="project-card__link">
-            <span v-if="project.coverTiles" class="project-card__mosaic" aria-hidden="true">
+            <span v-if="project.coverTiles" class="project-card__cover project-card__mosaic" aria-hidden="true">
               <img v-for="src in project.coverTiles" :key="src" :src="src" alt="" decoding="async" />
             </span>
-            <img v-else class="project-card__image" :loading="index === 0 ? 'eager' : 'lazy'"
+            <img v-else class="project-card__cover project-card__image" :loading="index === 0 ? 'eager' : 'lazy'"
               :fetchpriority="index === 0 ? 'high' : 'auto'" decoding="async"
               :src="project.gridCover || project.image" :alt="project.title[lang]" />
             <span class="project-card__title">{{ project.title[lang] }}</span>
@@ -116,7 +116,7 @@ export default {
             </span>
           </a>
           <div v-else class="project-card__link">
-            <img class="project-card__image" :loading="index === 0 ? 'eager' : 'lazy'"
+            <img class="project-card__cover project-card__image" :loading="index === 0 ? 'eager' : 'lazy'"
               :fetchpriority="index === 0 ? 'high' : 'auto'" decoding="async"
               :src="project.gridCover || project.image" :alt="project.title[lang]" />
             <span class="project-card__title">{{ project.title[lang] }}</span>
